@@ -4,7 +4,7 @@
         "name": "Jason Coronel",
         "role": "Principal Investigator",
         "description": "My research is focused on __",
-        "img": "/people/placeholder.png"
+        "img": "/people/JasonCoronel.JPG"
     },
     {
         "id": 2,
@@ -22,9 +22,9 @@
     },
     {
         "id": 4,
-        "name": "Nat Smith",
+        "name": "Michelle Li",
         "role": "Undergraduate Research Assistant",
         "description": "I assist with other various experiments on",
-        "img": "/people/placeholder.png"
+        "img": "/people/michelle.jpeg"
     }
 ]
