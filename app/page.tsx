@@ -12,6 +12,7 @@ import type { Article } from "@/app/types/article";
 import type { Profile } from "@/app/types/profile";
 import Carousel from "@/components/Carousel";
 import GazeTrail from "@/components/GazeTrail";
+import ScanpathAccent from "@/components/ScanpathAccent";
 import { imagePath } from "@/lib/paths";
 
 const articles: Article[] = articlesData;
@@ -20,7 +21,7 @@ const profiles: Profile[] = profileData;
 export default function Home() {
   const sectionPad = "px-6 sm:px-10 lg:px-20";
   // scroll-mt keeps section headings from hiding under the fixed top bar.
-  const sectionClass = `flex flex-col w-full gap-6 py-16 md:py-30 scroll-mt-16 text-center sm:items-start sm:text-left ${sectionPad}`;
+  const sectionClass = `relative isolate flex flex-col w-full gap-6 py-16 md:py-30 scroll-mt-16 text-center sm:items-start sm:text-left ${sectionPad}`;
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -85,6 +86,7 @@ export default function Home() {
         </div>
         {/* Publications */}
         <div id="publications" className={sectionClass}>
+          <ScanpathAccent shape="a" position="top-right" />
           <h2 className="max-w-2xl text-2xl sm:text-3xl font-semibold leading-tight tracking-tight text-primary">
             Publications
           </h2>
@@ -116,6 +118,7 @@ export default function Home() {
         </div>
         {/* Contact */}
         <div id="contact" className={sectionClass}>
+          <ScanpathAccent shape="b" position="top-right" />
           <h2 className="max-w-2xl text-2xl sm:text-3xl font-semibold leading-tight tracking-tight text-primary">
             Contact
           </h2>
