@@ -4,6 +4,7 @@ import {Article} from '@/app/types/article';
 import Image from 'next/image';
 import { imagePath } from '@/lib/paths';
 import { formatDate } from '@/lib/date';
+import ArticleSummary from '@/components/ArticleSummary';
 
 interface FeatureCardProps {
     article: Article;
@@ -36,6 +37,7 @@ export default function FeatureCard({article}: FeatureCardProps) {
         </ul>
         <h4 className="text-lg font-semibold leading-snug text-primary">{article.title}</h4>
         <p className="text-sm text-foreground/70">{article.authors.join(", ")}</p>
+        <ArticleSummary points={article.summary} />
         <time
           dateTime={date.iso}
           className="mt-auto pt-2 text-xs font-medium uppercase tracking-wider text-foreground/50"

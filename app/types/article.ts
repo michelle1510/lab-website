@@ -5,4 +5,6 @@ export interface Article {
     authors: string[];
     date: string; // MM/DD/YYYY
     themes: string[];
+    summary: string[];
+    details: string[];
 }
