@@ -5,7 +5,16 @@
         "authors": ["Bob", "Jason"],
         "date": "10/14/2026",
         "themes": ["Eye-tracking", "Politics"],
-        "img": "/articles/coordinate-plane-point-A.jpg"
+        "img": "/articles/coordinate-plane-point-A.jpg",
+        "summary": [
+            "Tracks where viewers look while reading political news headlines",
+            "Finds partisan cues draw attention before the article text"
+        ],
+        "details": [
+            "Placeholder: study design and participant sample",
+            "Placeholder: eye-tracking measures used (fixations, dwell time)",
+            "Placeholder: implications for news layout and design"
+        ]
     },
     {
         "id": 2,
@@ -13,7 +22,16 @@
         "authors": ["Mary", "Neil"],
         "date": "10/02/2026",
         "themes": ["Non Eye-tracking", "Education"],
-        "img": "/articles/line-graph.png"
+        "img": "/articles/line-graph.png",
+        "summary": [
+            "Surveys how students engage with online course materials",
+            "Compares learning outcomes across text and video formats"
+        ],
+        "details": [
+            "Placeholder: survey method and sample",
+            "Placeholder: key statistical results",
+            "Placeholder: recommendations for instructors"
+        ]
     },
     {
         "id": 3,
@@ -21,7 +39,16 @@
         "authors": ["Sally", "Tom"],
         "date": "08/19/2026",
         "themes": ["Eye-tracking", "Memory"],
-        "img": "/articles/Polynomial_of_degree_three.png"
+        "img": "/articles/Polynomial_of_degree_three.png",
+        "summary": [
+            "Links gaze patterns during reading to later recall",
+            "Shows longer fixations predict better memory for details"
+        ],
+        "details": [
+            "Placeholder: experimental task and stimuli",
+            "Placeholder: memory test and scoring",
+            "Placeholder: limitations and future work"
+        ]
     },
     {
         "id": 4,
@@ -29,6 +56,15 @@
         "authors": ["Alice", "Charlie"],
         "date": "09/15/2026",
         "themes": ["Non Eye-tracking", "Health"],
-        "img": "/articles/bar-chart.png"
+        "img": "/articles/bar-chart.png",
+        "summary": [
+            "Examines how people interpret health risk statistics",
+            "Tests whether visual formats reduce misunderstanding"
+        ],
+        "details": [
+            "Placeholder: message conditions compared",
+            "Placeholder: comprehension measures",
+            "Placeholder: guidance for health communicators"
+        ]
     }
 ]

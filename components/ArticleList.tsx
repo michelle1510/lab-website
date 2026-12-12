@@ -5,6 +5,7 @@ import Image from 'next/image';
 import type { Article } from '@/app/types/article';
 import { imagePath } from '@/lib/paths';
 import { formatDate } from '@/lib/date';
+import ArticleSummary from '@/components/ArticleSummary';
 
 interface ArticleListProps {
   articles: Article[];
@@ -114,6 +115,7 @@ export default function ArticleList({ articles }: ArticleListProps) {
                       {article.title}
                     </h3>
                     <p className="text-sm text-foreground/70">{article.authors.join(', ')}</p>
+                    <ArticleSummary points={article.summary} />
                     <time
                       dateTime={date.iso}
                       className="mt-auto pt-2 text-xs font-medium uppercase tracking-wider text-foreground/50"

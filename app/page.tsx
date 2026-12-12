@@ -6,15 +6,13 @@ import Link from 'next/link';
 import Button from '@/components/Button';
 import FeatureCard from "@/components/FeatureCard";
 import ProfileCard from "@/components/ProfileCard";
-import articlesData from "@/data/articles.json";
+import { articles } from "@/lib/articles";
 import profileData from "@/data/profiles.json";
-import type { Article } from "@/app/types/article";
 import type { Profile } from "@/app/types/profile";
 import Carousel from "@/components/Carousel";
 import GazeTrail from "@/components/GazeTrail";
 import { imagePath } from "@/lib/paths";
 
-const articles: Article[] = articlesData;
 const profiles: Profile[] = profileData;
 
 export default function Home() {

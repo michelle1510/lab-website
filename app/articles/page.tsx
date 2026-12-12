@@ -1,19 +1,47 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ArticleList from "@/components/ArticleList";
-import articlesData from "@/data/articles.json";
-import type { Article } from "@/app/types/article";
+import { articles } from "@/lib/articles";
+import { formatDate } from "@/lib/date";
 
 export const metadata: Metadata = {
   title: "Articles · The Human Signals Lab",
   description: "Publications and articles from The Human Signals Lab.",
 };
 
-const articles: Article[] = articlesData;
+// Structured data (JSON-LD) describing every article for search engines and AI crawlers.
+// Not visible on the page. Includes the `details` bullets, which the cards don't show.
+// Keep it in sync with what the page shows — see app/types/article.ts for field meanings.
+// Bullets are written without full stops; end each one so joined text reads as sentences.
+const asSentences = (bullets: string[]) =>
+  bullets.map((b) => (/[.!?]$/.test(b.trim()) ? b.trim() : `${b.trim()}.`)).join(" ");
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  itemListElement: articles.map((a, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    item: {
+      "@type": "ScholarlyArticle",
+      headline: a.title,
+      author: a.authors.map((name) => ({ "@type": "Person", name })),
+      datePublished: formatDate(a.date).iso,
+      keywords: a.themes.join(", "),
+      abstract: asSentences(a.summary),
+      description: asSentences(a.details),
+    },
+  })),
+};
 
 export default function ArticlesPage() {
   return (
     <div className="flex min-h-screen w-full flex-col bg-background">
+      <script
+        type="application/ld+json"
+        // Escape "<" so text in articles.json can't close the script tag early (per Next.js JSON-LD guide).
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <header className="w-full bg-primary bg-[radial-gradient(ellipse_at_80%_20%,color-mix(in_srgb,var(--secondary)_70%,transparent),transparent_60%)] px-6 py-12 sm:px-10 sm:py-16 lg:px-20">
         <Link
           href="/#publications"
